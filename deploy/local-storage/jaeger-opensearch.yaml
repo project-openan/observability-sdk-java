@@ -23,6 +23,9 @@ extensions:
       opensearch: &opensearch
         opensearch:
           server_urls: [http://opensearch:9200]
+          # 按 traceID 查询的索引扫描窗（默认 96h）——
+          # 拉长到 1 年与 Prometheus 保留期对齐。
+          max_span_age: 8760h
           indices:
             index_prefix: jaeger
             spans:
