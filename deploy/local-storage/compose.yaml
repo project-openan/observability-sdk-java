@@ -51,6 +51,9 @@ services:
 
   opensearch:
     image: opensearchproject/opensearch:3.5.0
+    # Jaeger v3 lists services with a long request line; the default 4kb limit
+    # rejects it once enough demo services exist.
+    command: ["-Ehttp.max_initial_line_length=128kb"]
     environment:
       discovery.type: single-node
       DISABLE_INSTALL_DEMO_CONFIG: "true"
